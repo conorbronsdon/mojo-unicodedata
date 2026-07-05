@@ -153,23 +153,27 @@ pixi run conformance
 23 unit tests plus 20,034 / 20,034 official Unicode conformance rows,
 described above.
 
-## Part of the Mojo content-tooling suite
+## Part of a pure-Mojo library suite
 
-- [mojo-feed](https://github.com/conorbronsdon/mojo-feed): RSS, Atom, and
-  JSON Feed parsing.
-- [mojo-captions](https://github.com/conorbronsdon/mojo-captions): SRT and
-  WebVTT subtitle/transcript parsing.
-- [mojo-html](https://github.com/conorbronsdon/mojo-html): HTML parsing.
-- [mojo-markdown](https://github.com/conorbronsdon/mojo-markdown): Markdown
-  parsing.
-- [mojo-tar](https://github.com/conorbronsdon/mojo-tar): tar archive
-  reading and writing, mirroring `tarfile`.
-- [mojo-diff](https://github.com/conorbronsdon/mojo-diff): text diffing,
-  mirroring `difflib`.
-- [mojo-redis](https://github.com/conorbronsdon/mojo-redis): a Redis
-  client, mirroring `redis-py`.
-- [mojo-template](https://github.com/conorbronsdon/mojo-template): a
-  Jinja-flavored template engine.
+Nine pure-Mojo libraries that mirror familiar Python stdlib and PyPI APIs,
+filling gaps in the native Mojo ecosystem:
+
+- [mojo-feed](https://github.com/conorbronsdon/mojo-feed) — RSS, Atom, and
+  JSON Feed parsing (Python's `feedparser`)
+- [mojo-captions](https://github.com/conorbronsdon/mojo-captions) — SRT and
+  WebVTT subtitle/transcript parsing (no Python stdlib parallel)
+- [mojo-html](https://github.com/conorbronsdon/mojo-html) — HTML parsing and
+  article extraction (Python's readability)
+- [mojo-markdown](https://github.com/conorbronsdon/mojo-markdown) —
+  CommonMark markdown parsing (Python's `markdown`)
+- [mojo-diff](https://github.com/conorbronsdon/mojo-diff) — text diffing
+  (Python's `difflib`)
+- [mojo-template](https://github.com/conorbronsdon/mojo-template) — a
+  Jinja-flavored template engine (Python's `jinja2`)
+- [mojo-tar](https://github.com/conorbronsdon/mojo-tar) — tar archive
+  reading and writing (Python's `tarfile`)
+- [mojo-redis](https://github.com/conorbronsdon/mojo-redis) — a Redis
+  client (Python's `redis-py`)
 
 ### Related Unicode work
 
