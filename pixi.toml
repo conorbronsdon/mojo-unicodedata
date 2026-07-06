@@ -11,4 +11,4 @@ test = "mojo run -I src test/test_unicodedata.mojo"
 conformance = "mojo run -I src test/conformance.mojo"
 
 [dependencies]
-mojo = ">=1.0.0b3,<2"
+mojo = ">=1.0.0b3.dev0,<2"

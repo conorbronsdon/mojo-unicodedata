@@ -11,12 +11,19 @@ forms holds (UAX #15, NormalizationTest.txt header):
     NFKC: c4 == toNFKC(c1) == toNFKC(c2) == toNFKC(c3) == toNFKC(c4) == toNFKC(c5)
     NFKD: c5 == toNFKD(c1) == toNFKD(c2) == toNFKD(c3) == toNFKD(c4) == toNFKD(c5)
 
-This is a scoreboard, not a gate: it always exits successfully. Pass the
-name of a part (e.g. "@Part1") as an argument to print the first few
-failing rows for that part.
+This is a CI gate: it exits non-zero if any row fails, or if the corpus
+does not contain exactly EXPECTED_ROWS rows (a guard against a truncated or
+swapped data file silently shrinking coverage). Pass the name of a part
+(e.g. "@Part1") as an argument to print the first few failing rows for that
+part.
 """
 
-from std.sys import argv
+from std.sys import argv, exit
+
+# The official UAX #15 NormalizationTest.txt corpus vendored in test/data has
+# exactly this many data rows. If the file is truncated, replaced, or fails to
+# parse, the row count drifts and coverage silently shrinks -- so we assert it.
+comptime EXPECTED_ROWS = 20034
 
 from unicodedata import Normalizer
 
@@ -190,6 +197,21 @@ def main() raises:
         print(part_names[k], ":", part_pass[k], "/", part_total[k])
     print("-----------------------------------------")
     print("TOTAL:", total_pass, "/", total, "rows passing")
+
+    # Real CI gate. Exit non-zero on any failure so a regression cannot ship
+    # green, and verify the corpus is intact so coverage cannot silently shrink.
+    var failed = False
+    if total != EXPECTED_ROWS:
+        print(
+            "GATE FAIL: parsed", total, "rows but expected", EXPECTED_ROWS,
+            "-- corpus is truncated, swapped, or misparsed.",
+        )
+        failed = True
+    if total_pass != total:
+        print("GATE FAIL:", total - total_pass, "row(s) failed conformance.")
+        failed = True
+    if failed:
+        exit(1)
 
 
 def _dump(s: String) -> String:
