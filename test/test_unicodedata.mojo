@@ -149,5 +149,29 @@ def test_normalizer_reuse() raises:
     assert_equal(norm.casefold(String("ẞ")), String("ss"))
 
 
+def test_conformance_corpus_intact() raises:
+    """Regression guard for the conformance gate.
+
+    The conformance harness (test/conformance.mojo) fails CI unless the corpus
+    parses to exactly 20034 rows. This mirrors that row count here so a
+    truncated, swapped, or misparsed NormalizationTest.txt -- which would
+    silently shrink coverage while still showing 100% -- fails the unit suite
+    too, independently of the harness.
+    """
+    var raw = open("test/data/normalization_test.txt", "r").read()
+    var lines = raw.split("\n")
+    var rows = 0
+    for li in range(len(lines)):
+        var line = String(StringSlice(lines[li]).strip())
+        if line.byte_length() == 0:
+            continue
+        if line.startswith("@"):
+            continue
+        if len(line.split(";")) < 5:
+            continue
+        rows += 1
+    assert_equal(rows, 20034)
+
+
 def main() raises:
     TestSuite.discover_tests[__functions_in_module()]().run()
