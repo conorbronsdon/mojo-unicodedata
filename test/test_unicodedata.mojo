@@ -1,6 +1,12 @@
 """Unit tests for mojo-unicodedata normalization and case folding."""
 
-from std.testing import assert_equal, assert_true, assert_false, assert_raises, TestSuite
+from std.testing import (
+    assert_equal,
+    assert_true,
+    assert_false,
+    assert_raises,
+    TestSuite,
+)
 
 from unicodedata import normalize, casefold, is_normalized, Normalizer
 
@@ -92,7 +98,9 @@ def test_hangul_compose() raises:
     var syllable = String("각")
     assert_equal(normalize("NFC", normalize("NFD", syllable)), syllable)
     # Compose L V T directly.
-    assert_equal(_cps(normalize("NFC", normalize("NFD", String("한")))), "0xd55c")
+    assert_equal(
+        _cps(normalize("NFC", normalize("NFD", String("한")))), "0xd55c"
+    )
 
 
 def test_canonical_ordering() raises:
@@ -145,7 +153,9 @@ def test_invalid_form() raises:
 
 def test_normalizer_reuse() raises:
     var norm = Normalizer()
-    assert_equal(norm.normalize("NFC", norm.normalize("NFD", String("ñ"))), String("ñ"))
+    assert_equal(
+        norm.normalize("NFC", norm.normalize("NFD", String("ñ"))), String("ñ")
+    )
     assert_equal(norm.casefold(String("ẞ")), String("ss"))
 
 
