@@ -71,9 +71,7 @@ struct Normalizer(Copyable, Movable):
     def __init__(out self):
         self.tables = load_tables()
 
-    def _decompose_into(
-        self, cp: UInt32, compat: Bool, mut out: List[UInt32]
-    ):
+    def _decompose_into(self, cp: UInt32, compat: Bool, mut out: List[UInt32]):
         """Recursively (full-)decompose `cp`, appending starters/marks."""
         if _is_hangul_syllable(cp):
             var s = cp - _SBASE
@@ -149,7 +147,8 @@ struct Normalizer(Copyable, Movable):
         return out^
 
     def _compose_pair(self, a: UInt32, b: UInt32) -> UInt32:
-        """Primary composite of (a, b), Hangul first, else the table. 0 = none."""
+        """Primary composite of (a, b), Hangul first, else the table. 0 = none.
+        """
         # Hangul L + V -> LV
         if (
             a >= _LBASE

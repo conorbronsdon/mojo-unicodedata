@@ -180,16 +180,42 @@ def main() raises:
         elif cur_part == detail_part and shown < 10:
             shown += 1
             print("FAIL", cur_part, "line", li + 1)
-            print("  c1..c5 codepoints:", cols[0], "|", cols[1], "|", cols[2],
-                  "|", cols[3], "|", cols[4])
-            print("  NFC(c1) cps:", _dump(norm.normalize("NFC", c1)),
-                  " expected c2:", _dump(c2))
-            print("  NFD(c1) cps:", _dump(norm.normalize("NFD", c1)),
-                  " expected c3:", _dump(c3))
-            print("  NFKC(c1) cps:", _dump(norm.normalize("NFKC", c1)),
-                  " expected c4:", _dump(c4))
-            print("  NFKD(c1) cps:", _dump(norm.normalize("NFKD", c1)),
-                  " expected c5:", _dump(c5))
+            print(
+                "  c1..c5 codepoints:",
+                cols[0],
+                "|",
+                cols[1],
+                "|",
+                cols[2],
+                "|",
+                cols[3],
+                "|",
+                cols[4],
+            )
+            print(
+                "  NFC(c1) cps:",
+                _dump(norm.normalize("NFC", c1)),
+                " expected c2:",
+                _dump(c2),
+            )
+            print(
+                "  NFD(c1) cps:",
+                _dump(norm.normalize("NFD", c1)),
+                " expected c3:",
+                _dump(c3),
+            )
+            print(
+                "  NFKC(c1) cps:",
+                _dump(norm.normalize("NFKC", c1)),
+                " expected c4:",
+                _dump(c4),
+            )
+            print(
+                "  NFKD(c1) cps:",
+                _dump(norm.normalize("NFKD", c1)),
+                " expected c5:",
+                _dump(c5),
+            )
 
     print("Unicode NormalizationTest.txt conformance")
     print("-----------------------------------------")
@@ -203,7 +229,10 @@ def main() raises:
     var failed = False
     if total != EXPECTED_ROWS:
         print(
-            "GATE FAIL: parsed", total, "rows but expected", EXPECTED_ROWS,
+            "GATE FAIL: parsed",
+            total,
+            "rows but expected",
+            EXPECTED_ROWS,
             "-- corpus is truncated, swapped, or misparsed.",
         )
         failed = True
