@@ -1,4 +1,4 @@
-"""mojo-unicodedata: Unicode normalization and case folding for Mojo.
+"""Unicode normalization and case folding for Mojo (mojo-unicodedata).
 
 Public API mirrors Python's ``unicodedata`` where sensible:
 ``normalize("NFC"|"NFD"|"NFKC"|"NFKD", s)``, ``casefold(s)`` and

@@ -4,3 +4,7 @@ pixi.lock
 *.mojopkg
 __pycache__/
 ucd-cache/
+docs/api.json
+docs/api.html
+docs/site/
+.bench_normalize
