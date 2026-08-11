@@ -5,7 +5,7 @@
 **Unicode normalization (NFC/NFD/NFKC/NFKD) and case folding in pure Mojo, mirroring Python's unicodedata. No Python dependencies, no FFI.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Mojo](https://img.shields.io/badge/Mojo-1.0.0b3%2B_nightly-orange?style=flat-square)](https://mojolang.org)
+[![Mojo](https://img.shields.io/badge/Mojo-1.0-orange?style=flat-square)](https://mojolang.org)
 [![Conformance](https://img.shields.io/badge/NormalizationTest-20034%2F20034-brightgreen?style=flat-square)](test/conformance.mojo)
 [![Podcast](https://img.shields.io/badge/Podcast-Chain_of_Thought-purple?style=flat-square)](https://chainofthought.show/?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=mojo-unicodedata)
 [![X](https://img.shields.io/badge/X-@ConorBronsdon-black?style=flat-square&logo=x)](https://x.com/ConorBronsdon)
@@ -78,7 +78,7 @@ composites. A row passes only when every invariant for all four forms holds.
 TOTAL: 20034 / 20034 rows passing
 ```
 
-Run it yourself with `pixi run conformance`. Plus 23 unit tests
+Run it yourself with `pixi run conformance`. Plus 24 unit tests
 (`pixi run test`) covering ASCII passthrough, composed/decomposed `é` both
 directions, singletons (Å, Ω), compatibility mappings, Hangul LV/LVT,
 canonical ordering, case folding, idempotence, and error handling.
@@ -109,11 +109,11 @@ Or with uv:
 
 ```bash
 uv venv
-uv pip install mojo --index https://whl.modular.com/nightly/simple/ --prerelease allow
+uv pip install mojo
 .venv/bin/mojo run -I src test/test_unicodedata.mojo
 ```
 
-Requires a Mojo nightly (`>=1.0.0b3`).
+Requires Mojo 1.0 or newer.
 
 ## Usage
 
@@ -165,7 +165,7 @@ pixi run test
 pixi run conformance
 ```
 
-23 unit tests plus 20,034 / 20,034 official Unicode conformance rows,
+24 unit tests plus 20,034 / 20,034 official Unicode conformance rows,
 described above.
 
 ## Part of a pure-Mojo library suite
